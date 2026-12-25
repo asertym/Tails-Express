@@ -1,6 +1,8 @@
+@use "../globals" as *;
+
 .js-on-screen {
 	@apply opacity-0 relative;
-	@include transition($dur: 300ms);
+	@include transition($prop: all, $dur: 150ms, $timing: linear);
 	$distance: 50px;
 	&.from-top {
 		transform: translateY(-$distance) translateZ(0);

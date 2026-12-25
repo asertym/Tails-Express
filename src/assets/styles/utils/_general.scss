@@ -8,3 +8,12 @@ body {
 	padding: 0;
 	margin: 0;
 }
+
+::selection {
+	color: var(--color-98w);
+	background-color: var(--color-dark);
+	.footer & {
+		color: var(--color-dark);
+		background-color: var(--color-86w);
+	}
+}

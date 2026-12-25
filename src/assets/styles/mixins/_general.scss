@@ -1,18 +1,14 @@
-//To Rem
+@use "../roots" as *;
+
+// To Rem
 @mixin toRem($property, $value) {
 	#{$property}: calc($value / 16) + rem;
 }
 
-@mixin colors($text, $background, $border) {
-	color: $text;
-	background: $background;
-	border: 1px solid $border;
-}
-
-$values: #ff0000, #00ff00, #0000ff;
-
-.style {
-	@include colors($values...);
+// as function
+@function toRem($value) {
+	$remValue: calc($value / 16) + rem;
+	@return $remValue;
 }
 
 // Containers
@@ -30,13 +26,9 @@ $values: #ff0000, #00ff00, #0000ff;
 }
 
 //// Typography
-@mixin typography($size, $height: null) {
-	@include toRem("font-size", $size);
-	@if $height {
-		line-height: calc($height / $size); // values given in px
-	} @else {
-		line-height: 1;
-	}
+@mixin typography($size, $height: 1.2) {
+	font-size: toRem($size);
+	line-height: $height;
 }
 
 //// Positioning
@@ -56,6 +48,11 @@ $values: #ff0000, #00ff00, #0000ff;
 	}
 }
 
+@mixin grid($grid: 12) {
+	@apply grid gap-6;
+	grid-template-columns: repeat($grid, minmax(0, 1fr));
+}
+
 @mixin pseudo($display: block, $pos: absolute, $content: "") {
 	content: $content;
 	display: $display;
@@ -71,5 +68,15 @@ $values: #ff0000, #00ff00, #0000ff;
 @mixin breakpoint-down($breakpoint) {
 	@media (max-width: map-get($breakpoints, $breakpoint)) {
 		@content;
+	}
+}
+
+//// Effects
+// Shadow
+
+@mixin box-shadow {
+	box-shadow: $box-shadow;
+	@include breakpoint-down(md) {
+		box-shadow: $box-shadow-mobile;
 	}
 }

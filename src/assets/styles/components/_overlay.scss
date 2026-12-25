@@ -1,3 +1,5 @@
+@use "../globals" as *;
+
 .overlay {
 	$block: &;
 	@apply relative flex items-center justify-center p-4;

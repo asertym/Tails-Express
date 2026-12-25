@@ -1,17 +1,28 @@
-// Typography
-$font-family: "Inter", ui-sans-serif, sans-serif;
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap");
+:root {
+	// Typography
+	--font-family: "Figtree", sans-serif;
+	// Colors
+	--color-dark: #030027;
+	--color-primary: #09bc8a;
+	--color-blue: #311fff;
+	--color-98w: #f9f9f9;
+	--color-94w: #f0f0f0;
+	--color-86w: #dbdbdb;
+	--color-70w: #b3b3b3;
+	--color-38w: #616161;
 
-// Colors
-$dark: #102a3d;
-$light: #d0d4fb;
-$blue: #4656f3;
-$orange: #f86734;
-$navy: #073042;
-$grey: #f2f2f2;
-$green: #3ddc84;
-
-$primary: $blue;
+	// Pastel
+	--color-offblue: #afbdcf;
+	--color-magnolia: #eae4e9;
+	--color-linen: #fff1e6;
+	--color-misty-rose: #fde2e4;
+	--color-mimi-pink: #fad2e1;
+	--color-mint-cream: #e2ece9;
+	--color-light-blue: #bee1e6;
+	--color-isabelline: #f0efeb;
+	--color-lavender-web: #dfe7fd;
+	--color-periwinkle: #cddafd;
+}
 
 // Breakpoints
 $breakpoints: (
@@ -21,9 +32,6 @@ $breakpoints: (
 	"xl": "1280px",
 	"2xl": "1536px",
 );
-
-// Border Radius
-$radius: 16px;
 
 // Z-indexes
 $z-base: 100;
@@ -35,11 +43,18 @@ $z-footer: $z-base;
 $z-nav: $z-header + $z-above;
 $z-modal: $z-nav + $z-above;
 
-$z-page-dimmer: $z-base - $z-below;
+$z-page-dimmer: $z-header + $z-below;
 $z-overlay: $z-base + $z-above;
 
 // Transitions
+$duration-nano: 100ms;
 $duration-sm: 150ms;
 $duration: 250ms;
 $duration-lg: 350ms;
 $duration-xl: 500ms;
+
+// Shadows
+$box-shadow: rgba(0, 0, 0, 0.1) 0px 20px 24px -5px,
+	rgba(0, 0, 0, 0.04) 0px 10px 10px -5px;
+$box-shadow-mobile: rgba(0, 0, 0, 0.1) 0px 6px 10px -2px,
+	rgba(0, 0, 0, 0.04) 0px 5px 5px -2px;

@@ -1,0 +1,68 @@
+@use "../globals" as *;
+
+%input {
+	$block: &;
+
+	@include transition;
+	border: solid var(--color-dark);
+	border-width: 0 0 3px 0;
+	background-color: transparent;
+	padding: 1rem;
+	width: 100%;
+	@include typography(20, 1);
+
+	&.is-field-error {
+		border-color: red;
+	}
+}
+
+.input-wrapper {
+	position: relative;
+	.field-wrapper {
+		position: relative;
+	}
+	.input {
+		@extend %input;
+		&:placeholder {
+			color: transparent;
+		}
+		&:placeholder-shown ~ .input-label {
+			@include typography(20, 1);
+			top: toRem(14);
+			left: toRem(8);
+		}
+		&:focus ~ .input-label,
+		&-label {
+			top: toRem(-25);
+			left: 0;
+			@include typography(16, 1);
+
+			position: absolute;
+			@include transition($timing: ease-out);
+			z-index: 0;
+		}
+	}
+	.textarea-wrapper {
+		display: grid;
+		&::after {
+			content: attr(data-replicated-value) " ";
+			white-space: pre-wrap;
+			visibility: hidden;
+			@extend %input;
+		}
+		.input--textarea {
+			resize: none;
+			overflow: hidden;
+		}
+		&::after,
+		& > .input--textarea {
+			grid-area: 1 / 1 / 2 / 2;
+		}
+	}
+
+	// Error handling
+	&__submessage {
+		@apply mt-2;
+		color: red;
+	}
+}

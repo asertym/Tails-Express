@@ -1,11 +1,18 @@
+@use "../globals" as *;
+
 .page {
 	$block: &;
-	@apply overflow-hidden;
 
+	@include transition(background-color);
+	@include flex($direction: column);
+	min-height: 100vh;
+	background-color: var(--color-98w);
+	color: var(--color-dark);
+	contain: paint; // overflow replacement
 	&::after {
-		@apply fixed inset-0 opacity-0 invisible pointer-events-auto;
-
+		@apply fixed inset-0 opacity-0 invisible pointer-events-none;
 		content: "";
+		background-color: rgba(black, 0.2);
 		z-index: $z-page-dimmer;
 	}
 
@@ -15,7 +22,7 @@
 		}
 	}
 
-	.is-locked & {
-		@apply fixed left-0 w-full;
+	&__body {
+		flex: 1;
 	}
 }

@@ -1,0 +1,5 @@
+@use "../globals" as *;
+
+.icon {
+	@include flex(center);
+}

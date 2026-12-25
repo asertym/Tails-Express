@@ -1,35 +1,26 @@
 const states = {
-	isLocked: 'is-locked',
+	isLocked: "is-locked",
 };
 
-const lockElement = document.querySelector('.page');
+const body = document.body;
 const documentElement = document.documentElement;
 
 let locked = false;
-let scrollPos = {
-	x: 0,
-	y: 0,
-};
 
-export function lockPage () {
-	if (locked || !lockElement) {
+export function lockPage() {
+	if (locked) {
 		return false;
 	}
-	scrollPos = {
-		x: window.scrollX,
-		y: window.scrollY,
-	};
 	locked = true;
-	lockElement.style.top = -scrollPos.y + 'px';
+	body.style.overflow = "hidden";
 	documentElement.classList.add(states.isLocked);
 }
 
-export function unlockPage () {
+export function unlockPage() {
 	if (!locked) {
 		return false;
 	}
+	body.style.overflow = "visible";
 	documentElement.classList.remove(states.isLocked);
-	window.scrollTo(scrollPos.x, scrollPos.y);
-	lockElement.style.top = 'auto';
 	locked = false;
 }
