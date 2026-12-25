@@ -1,17 +1,92 @@
+@use "../mixins" as *;
+@use "../roots" as *;
+
+@import url("https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap");
 body,
 input,
 select,
 textarea {
-	font-family: $font-family;
+	font-family: var(--font-family);
+	line-height: 1.2;
 }
 
 a {
-	color: $primary;
+	color: var(--color-dark);
 	text-decoration: none;
 }
 
 p {
 	&:not(:last-child) {
 		margin-bottom: 1em;
+	}
+}
+
+.display {
+	@apply text-8xl;
+	display: block; // probably remove
+	@apply font-semibold;
+	@include breakpoint-down(xl) {
+		font-size: 4.5rem;
+	}
+	@include breakpoint-down(md) {
+		font-size: 3.75rem;
+	}
+}
+
+.h1 {
+	font-size: toRem(48);
+}
+
+.h2 {
+	font-size: toRem(32);
+}
+
+.h3 {
+	font-size: toRem(28);
+}
+
+.h4 {
+	font-size: toRem(24);
+}
+
+.h5 {
+	font-size: toRem(20);
+}
+
+/* Hover Slide*/
+.hover-slide {
+	--thick: 6px;
+	--dist: -12px;
+	@apply inline-block relative;
+	&--nano {
+		--thick: 3px;
+		--dist: -8px;
+	}
+	&::before,
+	&::after {
+		@include pseudo();
+		height: var(--thick);
+		bottom: var(--dist);
+		width: 0;
+	}
+	&::before {
+		left: 0;
+		transition: width 0s ease, background $duration-lg ease;
+	}
+	&::after {
+		right: 0;
+		background: currentColor;
+		transition: width $duration-lg ease;
+	}
+	&:hover:before {
+		width: 100%;
+		background: currentColor;
+		transition: width $duration-lg ease;
+	}
+	&:hover:after {
+		width: 100%;
+		background: transparent;
+		transition: all 0s ease;
 	}
 }

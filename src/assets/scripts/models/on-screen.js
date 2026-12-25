@@ -1,33 +1,32 @@
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { listen } from 'Models/utils/event-bus';
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-export default function onScreen () {
+export default function onScreen() {
 	gsap.registerPlugin(ScrollTrigger);
 
-	function init () {
+	function init() {
 		initOnScreen();
-		addEventListeners();
+		addListeners();
 	}
 
 	const elements = {
-		selector: document.querySelectorAll('.js-on-screen')
+		selector: document.querySelectorAll(".js-on-screen"),
+	};
+
+	function addListeners() {
+		window.addEventListener("load", refreshTrigger);
 	}
 
-	function addEventListeners() {
-		listen('projectsLoaded', () => {
-			ScrollTrigger.refresh();
-		});
-	}
-
-	function initOnScreen () {
-		elements.selector.forEach(el => {
+	function initOnScreen() {
+		elements.selector.forEach((el) => {
+			// el.style.background = "#FF0000";
 			const delay = el.dataset.delay ? Number(el.dataset.delay) : null;
 			gsap.to(el, {
 				scrollTrigger: {
-					start: 'top bottom',
+					start: "top bottom",
 					trigger: el,
 					once: false,
+					markers: false,
 					onEnter: () => {
 						if (delay) {
 							setTimeout(() => {
@@ -44,6 +43,10 @@ export default function onScreen () {
 				},
 			});
 		});
+	}
+
+	function refreshTrigger() {
+		ScrollTrigger.refresh();
 	}
 
 	init();

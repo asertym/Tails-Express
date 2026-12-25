@@ -1,24 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html id="app" lang="en">
 	<head>
-		{% include '../partials/meta.twig' with {
-			title: "Welcome to Tails Express",
-			description: "",
-			keywords: "",
-			project_title: "",
-			project_link: "",
-			preview_link: "",
-			image: "",
-			author: ""
+		{% include 'partials::meta.twig' with {
+			title: tails.website_title,
+			project_title: tails.website_title,
 		} %}
-		{% include '../partials/styles.twig' %}
-		{% include "../partials/project-config.twig" %}
+		{% include 'partials::styles.twig' %}
+		{% include "partials::project-config.twig" %}
 	</head>
 	<body>
 		<div class="page">
-
-			{% block body %}{% endblock %}
-
+			<div class="page__body">
+					{% block body %}{% endblock %}
+				</div>
 		</div>
+		<script type="module" src="{{ tails.scripts }}/main.js"></script>
 	</body>
 </html>

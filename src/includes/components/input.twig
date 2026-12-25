@@ -1,0 +1,70 @@
+<div class="input-wrapper">
+	{% if type == 'textarea' %}
+	<!-- Textarea -->
+		{% if autoresize %}
+			<div class="textarea-wrapper">
+		{% endif %}
+				<textarea
+					{{ type ? 'type="' ~ type ~ '"' : '' }}
+					{{ name ? 'name="' ~ name ~ '"' : '' }}
+					{{ id ? 'id="' ~ id ~ '"' : '' }}
+					placeholder="{{ placeholder }}"
+					class="input input--textarea {{input_class}}"
+					{{ error_message ? 'data-valueMissing="' ~ error_message ~ '"' : '' }}
+					{{ required ? 'required' : '' }}
+					{{ autoresize ? ' onInput="this.parentNode.dataset.replicatedValue = this.value"' : '' }}
+				></textarea>
+				{% if label %}
+					<label class="input-label" for="{{ id }}">
+						{{label}}
+						{{required ? '<span class="required">*</span>' : '' }}
+					</label>
+				{% endif %}
+		{% if autoresize %}
+			</div>
+		{% endif %}
+	{% elseif type == 'list' %}
+	<!-- List -->
+		<div class="field-wrapper field-wrapper--list">
+			<select
+				class="select"
+				{{ name ? 'name="' ~ name ~ '"' : '' }}
+				{{ id ? 'id="' ~ id ~ '"' : '' }}
+				{{ multiple ? 'multiple' : '' }}
+			>
+			{% for option in options %}
+				<option value="{{option.value}}">{{option.label}}</option>
+			{% endfor %}
+			</select>
+			{% if select_tip %}
+				<div class="select__tip">{{select_tip}}</div>
+			{% endif %}
+		</div>
+	{% else %}
+	<!-- Email / Text / Tel / Date -->
+		<div class="field-wrapper">
+			<input
+				class="input {{input_class}}"
+				placeholder="{{ placeholder }}"
+				value="{{value}}"
+				{{ type ? 'type="' ~ type ~ '"' : '' }}
+				{{ type == 'email' ? 'pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"' : ''}}
+				{{ name ? 'name="' ~ name ~ '"' : '' }}
+				{{ id ? 'id="' ~ id ~ '"' : '' }}
+				{{ error_type ? 'data-typeMismatch="' ~ error_type ~ '"' : '' }}
+				{{ error_message ? 'data-valueMissing="' ~ error_message ~ '"' : '' }}
+				{{ required ? 'required' : '' }}
+				{{ multiple ? 'multiple' : '' }}
+			>
+			<div class="input-wrapper__indicator"></div>
+			{% if type != 'date' %}
+				{% if label %}
+					<label class="input-label" for="{{ id }}">
+						{{label|capitalize}}
+						{{required ? '<span class="required">*</span>' : '' }}
+					</label>
+				{% endif %}
+			{% endif %}
+		</div>
+	{% endif %}
+</div>
